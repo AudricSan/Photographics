@@ -8,11 +8,17 @@ class env
         'APP_KEY' => '',
 
         //DATABASE
-        'DB_HOST' => 'localhost',
-        'DB_USERNAME' => 'root',
-        'DB_PASSWORD' => 'root',
-        'DB_NAME' => 'photographics',
-        'DB_PORT' => 3306
+        // 'DB_HOST' => 'localhost',
+        // 'DB_USERNAME' => 'root',
+        // 'DB_PASSWORD' => 'root',
+        // 'DB_NAME' => 'photographics',
+        // 'DB_PORT' => 3306
+
+        'DB_HOST' => 'audricldatabase.mysql.db',
+        'DB_USERNAME' => 'audricldatabase',
+        'DB_PASSWORD' => '297Hne7Y77',
+        'DB_NAME' => 'audricldatabase',
+        'DB_PORT' => 3306,
     ];
 
     public function env($key, $default = null)

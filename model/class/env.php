@@ -1,23 +1,18 @@
 <?php
 namespace photographics;
-class env
+class Env
 {
     private $env = [
         //APP
         'APP_NAME' => 'photographics',
         'APP_KEY' => '',
+        'APP_VERSION' => '1.0.0',
 
-        //DATABASE
-        // 'DB_HOST' => 'localhost',
-        // 'DB_USERNAME' => 'root',
-        // 'DB_PASSWORD' => 'root',
-        // 'DB_NAME' => 'photographics',
-        // 'DB_PORT' => 3306
-
-        'DB_HOST' => 'audricldatabase.mysql.db',
-        'DB_USERNAME' => 'audricldatabase',
-        'DB_PASSWORD' => '297Hne7Y77',
-        'DB_NAME' => 'audricldatabase',
+        // DATABASE
+        'DB_HOST' => 'localhost',
+        'DB_USERNAME' => 'root',
+        'DB_PASSWORD' => '',
+        'DB_NAME' => 'photographics',
         'DB_PORT' => 3306,
     ];
 

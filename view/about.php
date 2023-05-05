@@ -1,7 +1,7 @@
 <section class='about'>
     <?php
 
-use photographics\BasicInfo;
+    use photographics\BasicInfo;
 
     $root = $_SESSION['root'];
 

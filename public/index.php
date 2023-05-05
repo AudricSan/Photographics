@@ -5,10 +5,11 @@ use photographics\Route;
 
 // NOTE Include class
 include '../model/class/Route.php';
-include '../model/class/env.php';
+include '../model/class/Env.php';
 
 // NOTE Define a global basepath
 define('BASEPATH', '/');
+
 
 // NOTE This function just renders a simple header
 function head()
@@ -38,6 +39,7 @@ Route::add('/', function () {
   gallery(false);
   foot();
 });
+
 
 Route::add('/([0-9]*)', function ($id) {
   head();

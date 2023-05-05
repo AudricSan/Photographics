@@ -8,14 +8,21 @@ class BasicInfoDAO extends Env
     //DON'T TOUCH IT, LITTLE PRICK
     private $options = array(PDO::MYSQL_ATTR_INIT_COMMAND => 'SET NAMES utf8');
 
+    private $username;
+    private $password;
+    private $host    ;
+    private $dbname  ;
+    private $table   ;
+
     public function __construct()
     {
+
         // Change the values according to your hosting.
-        $this->username = parent::env('DB_USERNAME', 'root');     //The login to connect to the DB
-        $this->password = parent::env('DB_PASSWORD', '');         //The password to connect to the DB
-        $this->host =     parent::env('DB_HOST', 'localhost');    //The name of the server where my DB is located
-        $this->dbname =   parent::env('DB_NAME');                 //The name of the DB you want to attack.
-        $this->table =    "basicinfo";                            // The table to attack
+        $this->username = parent::env('DB_USERNAME', 'root'); //The login to connect to the DB
+        $this->password = parent::env('DB_PASSWORD', ''); //The password to connect to the DB
+        $this->host = parent::env('DB_HOST', 'localhost'); //The name of the server where my DB is located
+        $this->dbname = parent::env('DB_NAME'); //The name of the DB you want to attack.
+        $this->table = "basicinfo"; // The table to attack
 
         $this->connection = new PDO("mysql:host={$this->host};dbname={$this->dbname};charset=utf8", $this->username, $this->password, $this->options);
         $this->connection->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
@@ -72,7 +79,7 @@ class BasicInfoDAO extends Env
         if (!$id) {
             return false;
         }
-        
+
         try {
             $statement = $this->connection->prepare("UPDATE {$this->table} SET bi_content = 'NULL' WHERE bi_id = ?");
             $statement->execute([
@@ -92,7 +99,7 @@ class BasicInfoDAO extends Env
         }
         $basicinfo = $this->create([
             "basicinfo_id" => 0,
-            'basicinfo_name'  => $data['name'],
+            'basicinfo_name' => $data['name'],
             'basicinfo_content' => $data['content']
         ]);
 

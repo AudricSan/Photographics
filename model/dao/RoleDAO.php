@@ -7,6 +7,11 @@ class RoleDAO extends Env
     //DON'T TOUCH IT, LITTLE PRICK
     private $options = array(PDO::MYSQL_ATTR_INIT_COMMAND => 'SET NAMES utf8');
 
+    private $username;
+    private $password;
+    private $host    ;
+    private $dbname  ;
+    private $table   ;
     public function __construct()
     {
         // Change the values according to your hosting.

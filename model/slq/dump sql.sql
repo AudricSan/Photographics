@@ -1,3 +1,4 @@
+-- Active: 1683263098120@@127.0.0.1@3306@photographics
 INSERT INTO `role` (`role_id`, `role_name`) VALUES
                    (NULL, 'admin'),
                    (NULL, 'editor'),
@@ -22,7 +23,7 @@ INSERT INTO `picture` (`picture_id`, `picture_name`, `picture_description`, `pic
                       (NULL, 'testimg5', 'img description', '5.jpg', '0', '0'),
                       (NULL, 'testimg6', 'img description', '6.jpg', '0', '0');
 
-INSERT INTO `picturetag` (`pt_id`, `pt_picture`, `pt_tag`) VALUES
+INSERT INTO `pt` (`pt_id`, `pt_picture`, `pt_tag`) VALUES
                          (NULL, '1', '1'),
                          (NULL, '1', '1'),
                          (NULL, '5', '5'),

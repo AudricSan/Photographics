@@ -1,8 +1,8 @@
 <?php
 
-use photographics\env;
+use photographics\Env;
 
-$env = new env;
+$env = new Env;
 
 $imglink = $_SESSION['imgroot'];
 

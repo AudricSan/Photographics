@@ -12,17 +12,19 @@ class PictureTagDAO extends Env
 
     private $username;
     private $password;
-    private $host    ;
-    private $dbname  ;
-    private $table   ;
+    private $host;
+    private $dbname;
+    private $table;
+    private $connection;
+
     public function __construct()
     {
         // Change the values according to your hosting.
-        $this->username = parent::env('DB_USERNAME', 'root');     //The login to connect to the DB
-        $this->password = parent::env('DB_PASSWORD', '');         //The password to connect to the DB
-        $this->host =     parent::env('DB_HOST', 'localhost');    //The name of the server where my DB is located
-        $this->dbname =   parent::env('DB_NAME');                 //The name of the DB you want to attack.
-        $this->table =    "picturetag";                                // The table to attack
+        $this->username = parent::env('DB_USERNAME', 'root'); //The login to connect to the DB
+        $this->password = parent::env('DB_PASSWORD', ''); //The password to connect to the DB
+        $this->host = parent::env('DB_HOST', 'localhost'); //The name of the server where my DB is located
+        $this->dbname = parent::env('DB_NAME'); //The name of the DB you want to attack.
+        $this->table = "picturetag"; // The table to attack
 
         $this->connection = new PDO("mysql:host={$this->host};dbname={$this->dbname};charset=utf8", $this->username, $this->password, $this->options);
         $this->connection->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
@@ -63,7 +65,7 @@ class PictureTagDAO extends Env
             var_dump($e);
         }
     }
-    
+
     public function fetchByPic($id)
     {
         try {
@@ -87,7 +89,7 @@ class PictureTagDAO extends Env
         if (!$result) {
             return false;
         }
-        
+
         return new PictureTag(
             $result['pt_id'],
             $result['pt_picture'],
@@ -122,8 +124,8 @@ class PictureTagDAO extends Env
 
         $picturetag = $this->create([
             "pt_id" => 0,
-            'pt_picture'  => $picid,
-            'pt_tag'  => $tagid
+            'pt_picture' => $picid,
+            'pt_tag' => $tagid
         ]);
 
         if ($picturetag) {

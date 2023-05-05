@@ -10,17 +10,18 @@ class PictureDAO extends Env
 
     private $username;
     private $password;
-    private $host    ;
-    private $dbname  ;
-    private $table   ;
+    private $host;
+    private $dbname;
+    private $table;
+    private $connection;
     public function __construct()
     {
         // Change the values according to your hosting.
-        $this->username = parent::env('DB_USERNAME', 'root');     //The login to connect to the DB
-        $this->password = parent::env('DB_PASSWORD', '');         //The password to connect to the DB
-        $this->host =     parent::env('DB_HOST', 'localhost');    //The name of the server where my DB is located
-        $this->dbname =   parent::env('DB_NAME');                 //The name of the DB you want to attack.
-        $this->table =    "picture";                              // The table to attack
+        $this->username = parent::env('DB_USERNAME', 'root'); //The login to connect to the DB
+        $this->password = parent::env('DB_PASSWORD', ''); //The password to connect to the DB
+        $this->host = parent::env('DB_HOST', 'localhost'); //The name of the server where my DB is located
+        $this->dbname = parent::env('DB_NAME'); //The name of the DB you want to attack.
+        $this->table = "picture"; // The table to attack
 
         $this->connection = new PDO("mysql:host={$this->host};dbname={$this->dbname};charset=utf8", $this->username, $this->password, $this->options);
         $this->connection->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
@@ -57,26 +58,28 @@ class PictureDAO extends Env
         }
     }
 
-    public function fetchTags(){
+    public function fetchTags()
+    {
         try {
             $statement = $this->connection->prepare("SELECT picture_tag, COUNT(picture_tag) FROM picture GROUP BY picture_tag");
             $statement->execute();
             $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 
             return ($result);
-        } catch (PDOException $e)  {
+        } catch (PDOException $e) {
             var_dump($e);
         }
     }
-    
-    public function fetchByTag($id){
+
+    public function fetchByTag($id)
+    {
         try {
             $statement = $this->connection->prepare("SELECT picture_id FROM `picture` WHERE picture_tag = ?");
             $statement->execute([$id]);
             $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 
             return ($result);
-        } catch (PDOException $e)  {
+        } catch (PDOException $e) {
             var_dump($e);
         }
     }
@@ -142,9 +145,9 @@ class PictureDAO extends Env
         session_start();
         $imgroot = $_SESSION['rootDoc'] . "/public/images";
 
-        $image              = $this->checkInput($_FILES['file']["name"]);
-        $imagePath          = $imgroot . '/img/' . basename($image);
-        $imageExtension     = pathinfo($imagePath, PATHINFO_EXTENSION);
+        $image = $this->checkInput($_FILES['file']["name"]);
+        $imagePath = $imgroot . '/img/' . basename($image);
+        $imageExtension = pathinfo($imagePath, PATHINFO_EXTENSION);
 
         if (empty($image)) {
 
@@ -176,7 +179,7 @@ class PictureDAO extends Env
             header('location: /admin/picture');
             exit;
         }
-        
+
         $picture = $this->create([
             'picture_id' => 0,
             'picture_name' => $name,

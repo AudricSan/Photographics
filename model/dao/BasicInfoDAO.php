@@ -10,9 +10,11 @@ class BasicInfoDAO extends Env
 
     private $username;
     private $password;
-    private $host    ;
-    private $dbname  ;
-    private $table   ;
+    private $host;
+    private $dbname;
+    private $table;
+    private $connection;
+
 
     public function __construct()
     {

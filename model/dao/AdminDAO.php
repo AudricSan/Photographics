@@ -13,6 +13,7 @@ class AdminDAO extends Env
     private $host    ;
     private $dbname  ;
     private $table   ;
+    private $connection   ;
     public function __construct()
     {
         // Change the values according to your hosting.
